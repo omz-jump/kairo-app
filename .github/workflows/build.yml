@@ -36,19 +36,19 @@ jobs:
 
       - name: Prepare APK artifact
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Kairo-v1.0.apk
-          ls -lh Kairo-v1.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Kairo-v1.1.apk
+          ls -lh Kairo-v1.1.apk
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: Kairo-APK
-          path: Kairo-v1.0.apk
+          path: Kairo-v1.1.apk
 
       - name: Publish downloadable release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0
-          name: Kairo v1.0
-          body: "Kairo — ton copilote IA : cinq sidekicks, chat, quiz NSI, tâches et automatisations. Application Android autonome, pensée pour fonctionner hors ligne."
-          files: Kairo-v1.0.apk
+          tag_name: v1.1
+          name: Kairo v1.1
+          body: "Kairo v1.1 — mascottes encore plus vivantes, animations de clic, transitions fluides, ondulations et retours haptiques. Cinq sidekicks, chat, quiz NSI, tâches et automatisations, en local sur ton téléphone."
+          files: Kairo-v1.1.apk
