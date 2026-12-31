@@ -27,7 +27,9 @@ jobs:
           gradle-version: '8.7'
 
       - name: Unpack app sources
-        run: unzip -q kairo-bundle.zip -d app/src/main
+        run: |
+          mkdir -p app/src/main
+          unzip -q kairo-bundle.zip -d app/src/main
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
